@@ -1,0 +1,5 @@
+1. A - B - E                 : sim | sim | sim | nao
+2. A - D - F - C - B - E     : sim | sim | sim | nao
+3. C - F - D - A - E - B - C : sim | sim | nao | sim
+4. A - D - C - F - D - C     : sim | nao | nao | nao
+5. B - C - F - D - A - E - B : sim | sim | nao | sim

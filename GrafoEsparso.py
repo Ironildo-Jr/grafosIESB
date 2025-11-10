@@ -90,13 +90,25 @@ class GrafoEsparso(Grafo):
     def is_subgrafo_gerador(self, outro_grafo):
         return self.is_subgrafo(outro_grafo) and self.numero_de_vertices() == outro_grafo.numero_de_vertices()
     
-    def is_grafo_induzido(self, outro_grafo):
+    def is_subgrafo_induzido(self, outro_grafo):
         if not self.is_subgrafo(outro_grafo):
             return False
         for u in range(self.num_vertices):
             for v, _ in outro_grafo.lista[outro_grafo.rotulos.index(self.rotulos[u])]:
                 if v in self.rotulos and not any(viz == v for viz, _ in self.lista[u]):
                     return False
+        return True
+    
+    def is_isomorfo(self, outro_grafo): 
+        if self.numero_de_vertices() != outro_grafo.numero_de_vertices():
+            return False
+        if self.numero_de_arestas() != outro_grafo.numero_de_arestas():
+            return False
+        if sorted(self.sequencia_de_graus()) != sorted(outro_grafo.sequencia_de_graus()):
+            return False
+        for u in range(self.num_vertices):
+            if sorted(self.lista[u]) != sorted(outro_grafo.lista[u]):
+                return False
         return True
     
     def colorir_grafo(self):

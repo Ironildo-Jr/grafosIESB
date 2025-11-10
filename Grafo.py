@@ -52,5 +52,8 @@ class Grafo(ABC):
     def is_subgrafo_gerador(self, outro_grafo): 
         pass
     @abstractmethod
-    def is_grafo_induzido(self, outro_grafo): 
+    def is_subgrafo_induzido(self, outro_grafo): 
+        pass
+    @abstractmethod
+    def is_isomorfo(self, outro_grafo): 
         pass

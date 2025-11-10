@@ -93,11 +93,24 @@ class GrafoDenso(Grafo):
             return False
         return True
     
-    def is_grafo_induzido(self, outro_grafo):
+    def is_subgrafo_induzido(self, outro_grafo):
         if not self.is_subgrafo(outro_grafo):
             return False
         for u in range(self.num_vertices):
             for v in range(self.num_vertices):
                 if self.matriz[u][v] == 0 and outro_grafo.matriz[u][v] == 1:
+                    return False
+        return True
+    
+    def is_isomorfo(self, outro_grafo): 
+        if self.numero_de_vertices() != outro_grafo.numero_de_vertices():
+            return False
+        if self.numero_de_arestas() != outro_grafo.numero_de_arestas():
+            return False
+        if sorted(self.sequencia_de_graus()) != sorted(outro_grafo.sequencia_de_graus()):
+            return False
+        for u in range(self.num_vertices):
+            for v in range(self.num_vertices):
+                if self.matriz[u][v] != outro_grafo.matriz[u][v]:
                     return False
         return True
